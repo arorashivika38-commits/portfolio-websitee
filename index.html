@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shivika Arora - Portfolio</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            background-color: transparent;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .navbar-nav {
+            width: 100%;
+            justify-content: space-evenly;
+        }
+
+        .nav-link {
+            color: #fff !important;
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            padding: 8px 20px !important;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            border: 1px solid #fff;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding: 80px 0 60px;
+            text-align: left;
+        }
+
+        .hero-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 120px;
+            line-height: 0.9;
+            letter-spacing: 4px;
+            margin-bottom: 40px;
+        }
+
+        .hero-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .hero-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 60px;
+            letter-spacing: 3px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 80px 0;
+        }
+
+        .profile-img {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background-color: #fff;
+            margin: 0 auto 30px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-text {
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 600px;
+            text-align: justify;
+        }
+
+        /* Projects Section */
+        .projects-section {
+            padding: 80px 0;
+            background-color: #000;
+        }
+
+        .project-card {
+            margin-bottom: 60px;
+            overflow: hidden;
+        }
+
+        .project-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 48px;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .project-desc {
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+
+        .project-img-main {
+            width: 100%;
+            height: auto;
+            margin-bottom: 15px;
+        }
+
+        .project-img-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .project-img-small {
+            width: 100%;
+            height: auto;
+        }
+
+        /* Skills Section */
+        .skills-section {
+            padding: 80px 0;
+        }
+
+        .skills-grid {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .skill-icon {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .contact-info {
+            font-size: 16px;
+            line-height: 2;
+            margin-top: 30px;
+        }
+
+        .contact-info a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        /* Thank You */
+        .thankyou-section {
+            padding: 60px 0;
+            background-color: #e5e5e5;
+            color: #000;
+            text-align: center;
+        }
+
+        .thankyou-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 80px;
+            letter-spacing: 3px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 60px;
+            }
+
+            .hero-gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .section-title {
+                font-size: 40px;
+            }
+
+            .project-title {
+                font-size: 36px;
+            }
+
+            .skills-grid {
+                gap: 25px;
+            }
+
+            .skill-icon {
+                width: 70px;
+                height: 70px;
+            }
+
+            .thankyou-title {
+                font-size: 50px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                style="background-color: rgba(255,255,255,0.2);">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link active" href="#home">HOME</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">ABOUT ME</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">MY WORKS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">SKILLS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">LET'S CONNECT</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <h1 class="hero-title">SHIVIKA ARORA</h1>
+            <div class="hero-gallery">
+                <div style="height: 200px; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+                    <img src="maneskin.jpg" alt="Maneskin Merch" class="hero-img">
+                </div>
+                <div style="height: 200px; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+                    <img src="wine.jpeg" alt="Wine Label" class="hero-img">
+                </div>
+                <div style="height: 200px; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+                    <img src="unfit.jpeg" alt="Unfit Campaign" class="hero-img" style="object-position: top;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-4 text-center">
+                    <h2 class="section-title text-md-start">ABOUT ME</h2>
+                    <div class="profile-img">
+                        <img src="self.jpeg" alt="self"
+                            style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="about-text">
+                        <h3 style="margin-bottom: 20px;">Hi, I'm Shivika!</h3>
+                        <p>I'm 19 and I love to dance and paint. I'm a design student aspiring to become a Communication
+                            designer to show the world my take on things.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects-section">
+        <div class="container">
+            <h2 class="section-title">MY WORKS</h2>
+
+            <!-- Project 1: UNFIT Campaign -->
+            <div class="row project-card">
+                <div class="col-md-6">
+                    <h3 class="project-title">UNFIT CAMPAIGN</h3>
+                    <p class="project-desc">This project reimagines Indian fashion advertising through a lens of radical
+                        inclusion. "UNFIT" is a poster series and social campaign that places real bodies, real skin
+                        tones, and real stories at the center—celebrating fashion as a form of confident, unlabeled
+                        self-expression.</p>
+                </div>
+                <div class="col-md-6">
+                    <div>
+                        <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                            <img src="unfit.jpeg" alt="unfit poster" style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); height: 400px;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2: Maneskin Merch -->
+            <div class="row project-card">
+                <div class="col-md-6">
+                    <div class="project-img-grid">
+                    <div>
+                        <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                            <img src="maneskin.jpg" alt="merch design"
+                                style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); height: 400px;">
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <h3 class="project-title">MERCH POSTER</h3>
+                    <p class="project-desc">This project is a poster based on the band "Maneskin" for the promotion of
+                        their merchandize and the poster being made inspired by the gothic art style. The design explores the band’s raw attitude through sharp typography, a gritty aesthetic, and a strong monochrome
+                        palette that amplifies their rock persona.
+                        This piece experiments with poster-style compositions, layering, and visual rhythm blending music culture with
+                        contemporary graphic design to create a striking promotional artwork.</p>
+                </div>
+            </div>
+
+            <!-- Project 3: Still Life Oil Painting -->
+            <div class="row project-card">
+                <div class="col-md-6">
+                    <h3 class="project-title">STILL LIFE OIL PAINTING</h3>
+                    <p class="project-desc">A sophisticated wine label design project that combines elegance with modern
+                        aesthetics, creating a memorable brand identity for premium wine products. The artwork focuses on texture, lighting, and realism balancing the reflective surfaces of glass with the matte softness
+                        of aged books and the delicate form of a rose.
+                        Warm tones, detailed brushwork, and layered highlights bring depth to the composition, creating a timeless, intimate
+                        scene that showcases observational skill and control over oil-painting techniques.</p>
+                </div>
+                <div class="col-md-6">
+                    <div>
+                        <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                            <img src="wine.jpeg" alt="still life oil painting"
+                                style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); height: 400px;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills-section">
+        <div class="container">
+            <h2 class="section-title">SKILLS</h2>
+            <div class="skills-grid">
+                <div
+                    style="width: 100px; height: 100px; background: #31A8FF; display: flex; align-items: center; justify-content: center; font-size: 50px; font-weight: bold; color: #001e36;">
+                    Ps</div>
+                <div
+                    style="width: 100px; height: 100px; background: #FF9A00; display: flex; align-items: center; justify-content: center; font-size: 50px; font-weight: bold; color: #330000;">
+                    Ai</div>
+                <div
+                    style="width: 100px; height: 100px; background: #FF3366; display: flex; align-items: center; justify-content: center; font-size: 50px; font-weight: bold; color: #330000;">
+                    Id</div>
+                <div
+                    style="width: 100px; height: 100px; background: linear-gradient(135deg, #F24E1E 0%, #A259FF 50%, #0ACF83 100%); display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: bold;">
+                    F</div>
+                <div
+                    style="width: 100px; height: 100px; background: linear-gradient(135deg, #00C4CC 0%, #7D2AE8 100%); display: flex; align-items: center; justify-content: center; font-family: cursive; font-size: 28px; font-weight: bold;">
+                    Canva</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">LET'S CONNECT</h2>
+            <div class="contact-info">
+                <p>instagram: <a href="https://instagram.com/shivi.ka_25_" target="blank">@shivi.ka_25</a></p>
+                <p>contact: 90xxxxxxxx</p>
+                <p>email: <a href="mailto:lipglossandicedtea@gmail.com">lipglossandicedtea@gmail.com</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Thank You Section -->
+    <section class="thankyou-section">
+        <div class="container">
+            <h2 class="thankyou-title">THANK YOU!</h2>
+        </div>
+    </section>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+                    // Update active nav link
+                    document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+                    this.classList.add('active');
+                }
+            });
+        });
+
+        // Update active nav on scroll
+        window.addEventListener('scroll', () => {
+            let current = '';
+            document.querySelectorAll('section').forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === #${current}) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
+
+
